@@ -1,6 +1,6 @@
 # EstoqAI — Backend
 
-API em **Node.js + Express + SQLite** do sistema de estoque EstoqAI. Atende ao frontend React e às regras de negócio definidas pelo grupo.
+API em **Node.js + Express + PostgreSQL** (SQLite no desenvolvimento local) do sistema de estoque EstoqAI. Atende ao frontend React e às regras de negócio definidas pelo grupo.
 
 ## Como rodar a demonstração (do zero)
 
@@ -58,7 +58,9 @@ Ao ligar, o backend escreve se a IA está ligada (`Leitura de notas: IA ligada`)
 
 **Limites do plano grátis:** o Google limita quantas leituras por minuto e por dia cada modelo aceita (os números mudam; veja em https://aistudio.google.com, menu "Rate limit"). Quando o limite acaba, o sistema tenta o próximo modelo da lista e, se nenhum responder, lê a nota no **modo simples** (Tesseract, no próprio computador), que erra bem mais; a tela avisa em destaque e diz o motivo. No plano grátis o Google pode usar as fotos enviadas para melhorar os produtos dele: para a demonstração, use notas sem dados sensíveis.
 
-**Banco de dados:** criado sozinho na primeira execução em `src/database/database.sqlite`. Para recomeçar a demonstração do zero, pare o backend e apague esse arquivo (e a pasta `uploads/`).
+**Banco de dados (desenvolvimento):** sem `DATABASE_URL`, é criado sozinho na primeira execução em `src/database/database.sqlite`. Para recomeçar a demonstração do zero, pare o backend e apague esse arquivo (e a pasta `uploads/`).
+
+**Produção:** PostgreSQL no Supabase (`DATABASE_URL`) e fotos das notas no Supabase Storage, em bucket privado (`SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`). Com `NODE_ENV=production` o servidor se recusa a subir sem eles, para nunca mais gravar dados no disco temporário do Render. Passo a passo completo em [`docs/DEPLOY.md`](docs/DEPLOY.md).
 
 ## Testes
 
@@ -66,7 +68,19 @@ Ao ligar, o backend escreve se a IA está ligada (`Leitura de notas: IA ligada`)
 npm test
 ```
 
-Sobe a API com um banco temporário e executa os cenários do roteiro de aceitação (login, sessão derrubada na hora, recuperação de senha, entrada por NF, saídas, ajuste manual, auditoria, dashboard, permissões e concorrência) e os testes da leitura de notas (sem gastar a cota da IA). Não mexe no seu banco real.
+Sobe a API com um banco SQLite temporário e executa os cenários do roteiro de aceitação (login, sessão derrubada na hora, recuperação de senha, entrada por NF, saídas, ajuste manual, auditoria, dashboard, permissões e concorrência) e os testes da leitura de notas (sem gastar a cota da IA), do armazenamento no Supabase Storage (contra um servidor falso local) e das travas de produção. Não mexe no seu banco real.
+
+Para rodar os mesmos testes da API contra um **PostgreSQL de teste** (o banco indicado é esvaziado; o nome precisa conter "test"):
+
+```bash
+TEST_DATABASE_URL=postgres://usuario:senha@localhost:5432/estoqai_teste npm run test:pg
+```
+
+Conferir o sistema publicado (rode antes e depois de um novo deploy; os números devem ser iguais):
+
+```bash
+ESTOQAI_EMAIL=admin@estoqai.com ESTOQAI_SENHA='sua senha' npm run verificar:producao -- https://estoqai-73d3.onrender.com/api
+```
 
 ## Estrutura
 
@@ -74,16 +88,21 @@ Sobe a API com um banco temporário e executa os cenários do roteiro de aceita�
 src/
   server.js          sobe o servidor (depois que o banco está pronto)
   app.js             rotas, CORS e tratamento de erros
-  config/            jwt.js (segredo vem do .env) e upload.js (pasta das fotos)
-  database/db.js     tabelas + funções de acesso (executar/buscarUm/buscarTodos/transacao)
+  config/            jwt.js (segredo vem do .env) e upload.js (pasta de recebimento das fotos)
+  database/db.js     escolhe o banco: PostgreSQL (DATABASE_URL) ou SQLite (desenvolvimento)
+  database/postgres.js  conexão, transações e migrations do PostgreSQL
+  database/migrations/  migrations versionadas (001_, 002_...), aplicadas sozinhas ao iniciar
+  database/sqlite.js tabelas + acesso do SQLite (desenvolvimento e testes)
   middlewares/       authMiddleware (login/perfil) e uploadMiddleware (foto da NF)
   routes/            uma rota por assunto, com as permissões de cada perfil
   controllers/       regras de negócio e respostas HTTP
   repositories/      consultas SQL
   services/          ocrService.js  <- ponto de encaixe da leitura da nota (OCR)
+                     armazenamento.js <- fotos das notas: Supabase Storage (produção) ou pasta local
   utils/             datas, textos, identificadores (EST-0001...), serializadores, erros
 tests/              api.test.js, ocr.test.js e fotos de notas com gabarito (fixtures/notas)
-scripts/            avaliar-ocr.js (precisão), verificar-ia.js (chave da IA), testar-leitor-codigo.js
+scripts/            avaliar-ocr.js (precisão), verificar-ia.js (chave da IA), testar-leitor-codigo.js,
+                    testar-postgres.js, verificar-producao.js, migrar-sqlite-para-postgres.js
 ```
 
 ## O que o sistema faz
@@ -92,7 +111,7 @@ scripts/            avaliar-ocr.js (precisão), verificar-ia.js (chave da IA), t
 - **Produtos:** categoria, quantidade, palavras-chave, limite de estoque baixo e `ativo`. O código de barras é gerado pelo sistema. Não há cadastro avulso nem exclusão física (só desativar e reativar).
 - **Usuários:** `/me`, desativar e reativar, `409` para e-mail repetido, bloqueio de auto-desativação e recuperação de senha (3 tentativas por e-mail, bloqueio sem prazo).
 - **Sessão:** o middleware consulta o banco a cada requisição; usuário desativado perde o acesso na hora. Token inválido responde `401`.
-- **Notas fiscais:** entrada **tudo-ou-nada**. Leitura, confirmação e cadastro dos produtos novos só guardam um *rascunho*; o estoque, a criação dos produtos e a auditoria acontecem juntos, numa única transação, no `/finalizar`. A foto fica em `uploads/notas`, servida só com login.
+- **Notas fiscais:** entrada **tudo-ou-nada**. Leitura, confirmação e cadastro dos produtos novos só guardam um *rascunho*; o estoque, a criação dos produtos e a auditoria acontecem juntos, numa única transação, no `/finalizar`. A foto fica no Supabase Storage (bucket privado; em desenvolvimento, em `uploads/notas`) e só é entregue com login.
 - **Saídas** com vários itens (registrar, editar e excluir ajustam o estoque) e **dashboard**.
 - **Auditoria** completa (setor, antes e depois), só para Administrador.
 - **Segurança:** segredo do JWT no `.env`; erros técnicos não vão para o usuário; CORS restrito; `.env` fora do Git.
@@ -135,8 +154,7 @@ Medição (`npm run test:ocr`): o gabarito fica em `tests/fixtures/notas/esperad
 ## Pontos para ter em mente
 
 - Se o usuário abandonar uma entrada no meio, nada muda no estoque: o rascunho fica parado e é apagado (junto com a foto) na próxima entrada iniciada depois de 24 horas. O código de barras reservado para a etiqueta daquela entrada simplesmente não é usado.
-- O sistema usa **uma** conexão com o SQLite e uma fila interna (em `db.js`) para que duas requisições simultâneas não se misturem. Para o tamanho do projeto isso é suficiente.
-- O banco e as fotos ficam em disco local; faça backup de `src/database/database.sqlite` e de `uploads/`.
+- No SQLite (desenvolvimento) há **uma** conexão e uma fila interna para que duas requisições simultâneas não se misturem. No PostgreSQL cada transação usa sua própria conexão e os produtos lidos dentro dela ficam travados (`FOR UPDATE`) até o fim, para a conferência de estoque nunca usar uma quantidade desatualizada.
+- Mudanças na estrutura do banco de produção: crie um novo arquivo em `src/database/migrations/` (ex.: `003_...sql`). Ele é aplicado uma única vez, na próxima inicialização. Nunca edite uma migration que já foi aplicada.
 - Fuso horário das datas gravadas: `TZ` no `.env` (padrão `America/Sao_Paulo`).
-- `npm audit` aponta avisos em dependências de *instalação* do `sqlite3` (node-gyp). Não afetam a execução; a correção exigiria trocar de versão do `sqlite3` e deve ser avaliada à parte.
-"# EstoqAi" 
+- `npm audit --omit=dev` (dependências de produção): 0 vulnerabilidades. Os avisos restantes de `npm audit` são de ferramentas de desenvolvimento (`nodemon` e o `tar` usado na instalação do `sqlite3`, que agora é só dependência de desenvolvimento e não é instalado no Render com `NODE_ENV=production`). 

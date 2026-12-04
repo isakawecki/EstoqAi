@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { LogOut, Menu, Package, X } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
 import { NAV_ITEMS } from "../../utils/roles";
+import { USE_MOCK } from "../../config/env";
 
 /* Menu lateral + área de conteúdo. Mostra só as abas permitidas ao perfil.
    No celular/tablet o menu fica escondido e abre pelo botão no topo (ver styles/responsive.css). */
@@ -68,6 +69,11 @@ export default function Layout() {
         </div>
       </aside>
       <main className="app-main stk-fadein">
+        {USE_MOCK && (
+          <div role="status" className="mb-4 rounded-lg px-4 py-2 text-sm font-medium" style={{ background: "var(--amber-500)", color: "#1a1a1a" }}>
+            Modo de teste: os dados são fictícios e somem ao atualizar a página (VITE_USE_MOCK=true).
+          </div>
+        )}
         <Outlet />
       </main>
     </div>

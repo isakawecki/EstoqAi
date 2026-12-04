@@ -12,7 +12,7 @@ class DashboardRepository {
     return db.buscarTodos(
       `SELECT * FROM produtos
        WHERE ativo = 1 AND quantidade <= limite_estoque_baixo
-       ORDER BY quantidade ASC, nome COLLATE NOCASE`
+       ORDER BY quantidade ASC, LOWER(nome), id_produtos`
     );
   }
 
