@@ -18,7 +18,7 @@ function listarTodos(status = 'ativos', conexao = db) {
   let filtro = '';
   if (status === 'ativos') filtro = 'WHERE ativo = 1';
   if (status === 'inativos') filtro = 'WHERE ativo = 0';
-  return conexao.buscarTodos(`SELECT ${COLUNAS} FROM usuarios ${filtro} ORDER BY nome COLLATE NOCASE`);
+  return conexao.buscarTodos(`SELECT ${COLUNAS} FROM usuarios ${filtro} ORDER BY LOWER(nome), id_usuarios`);
 }
 
 // A senha já deve chegar com hash (o controller faz isso)
@@ -26,7 +26,8 @@ async function criar(usuario, conexao = db) {
   const { nome, email, senha, data_nascimento, perfil } = usuario;
   const resultado = await conexao.executar(
     `INSERT INTO usuarios (nome, email, senha, data_nascimento, perfil, ativo)
-     VALUES (?, ?, ?, ?, ?, 1)`,
+     VALUES (?, ?, ?, ?, ?, 1)
+     RETURNING id_usuarios`,
     [nome, email, senha, data_nascimento, perfil]
   );
   return buscarPorId(resultado.lastID, conexao);

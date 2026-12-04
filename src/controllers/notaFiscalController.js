@@ -1,7 +1,6 @@
-const fs = require('fs');
 const path = require('path');
 const db = require('../database/db');
-const { UPLOAD_DIR } = require('../config/upload');
+const armazenamento = require('../services/armazenamento');
 const notaFiscalRepository = require('../repositories/notaFiscalRepository');
 const produtoRepository = require('../repositories/produtoRepository');
 const historicoRepository = require('../repositories/historicoRepository');
@@ -26,7 +25,8 @@ const { ErroNegocio, tratarErro } = require('../utils/erros');
 const quantidadeValida = (q) => Number.isInteger(Number(q)) && Number(q) > 0 && q !== '' && q !== null;
 
 class NotaFiscalController {
-  // Passo 1 - Recebe a foto (o multer já salvou o arquivo) e chama o serviço de leitura (OCR)
+  // Passo 1 - Recebe a foto (o multer já salvou o arquivo numa pasta local), chama o serviço de leitura
+  // (Gemini, com Tesseract de reserva) e guarda a foto no armazenamento definitivo (Supabase Storage em produção).
   async lerImagem(req, res) {
     try {
       if (!req.file) {
@@ -46,6 +46,13 @@ class NotaFiscalController {
         throw new ErroNegocio(502, 'Não foi possível ler a nota. Tente outra foto.');
       }
 
+      try {
+        await armazenamento.guardar(req.file.path, req.file.filename);
+      } catch (erroAoGuardar) {
+        console.error('Falha ao guardar a foto da nota:', erroAoGuardar);
+        throw new ErroNegocio(502, 'Não foi possível guardar a foto da nota. Tente novamente.');
+      }
+
       return res.json({
         leituraId,
         nomeSugerido: leitura.nomeSugerido,
@@ -55,6 +62,9 @@ class NotaFiscalController {
       });
     } catch (error) {
       return tratarErro(res, error, 'ler a nota fiscal');
+    } finally {
+      // Com o Supabase Storage, a cópia local era só para a leitura: é apagada (com ou sem sucesso)
+      if (req.file) armazenamento.descartarRecebido(req.file.path).catch(() => {});
     }
   }
 
@@ -88,7 +98,7 @@ class NotaFiscalController {
       // (evita que alguém use "../" para apontar para outro arquivo do servidor).
       let arquivo = null;
       if (leituraId && /^[a-f0-9]{24}$/.test(String(leituraId))) {
-        arquivo = fs.readdirSync(UPLOAD_DIR).find((f) => f.startsWith(`${leituraId}.`)) || null;
+        arquivo = await armazenamento.localizar(String(leituraId));
       }
 
       const { idNota, fotosAbandonadas } = await db.transacao(async (tx) => {
@@ -129,8 +139,11 @@ class NotaFiscalController {
         return { idNota: nota.id_notas_fiscais, fotosAbandonadas };
       });
 
-      // Apaga do disco as fotos dos rascunhos removidos (fora da transação: não faz parte do banco)
-      fotosAbandonadas.forEach((arq) => fs.rm(path.join(UPLOAD_DIR, path.basename(arq)), { force: true }, () => {}));
+      // Apaga do armazenamento as fotos dos rascunhos removidos (fora da transação: não faz parte do banco)
+      if (fotosAbandonadas.length) {
+        armazenamento.remover(fotosAbandonadas)
+          .catch((erro) => console.error('Não foi possível apagar fotos de rascunhos antigos:', erro.message));
+      }
 
       return res.status(201).json({
         notaId: formatarId('nota', idNota),
@@ -330,10 +343,13 @@ class NotaFiscalController {
       const nota = id && await notaFiscalRepository.buscarPorId(id);
       if (!nota || nota.finalizada === 0 || !nota.arquivo) throw new ErroNegocio(404, 'Imagem da nota não encontrada.');
 
-      const caminho = path.join(UPLOAD_DIR, path.basename(nota.arquivo));
-      if (!fs.existsSync(caminho)) throw new ErroNegocio(404, 'Imagem da nota não encontrada.');
+      const arquivo = await armazenamento.ler(nota.arquivo);
+      if (!arquivo) throw new ErroNegocio(404, 'Imagem da nota não encontrada.');
 
-      return res.sendFile(caminho);
+      // Conteúdo sensível: não fica guardado em cache de navegador/proxy
+      res.set('Cache-Control', 'private, no-store');
+      res.type(arquivo.tipo);
+      return res.send(arquivo.conteudo);
     } catch (error) {
       return tratarErro(res, error, 'enviar a imagem da nota');
     }

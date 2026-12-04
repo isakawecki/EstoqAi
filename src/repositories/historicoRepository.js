@@ -9,7 +9,8 @@ class HistoricoRepository {
   async registrar({ id_usuarios, acao, setor, detalhes, antes = '—', depois = '—' }, conexao = db) {
     const resultado = await conexao.executar(
       `INSERT INTO historico (data_hora, acao, setor, detalhes, antes, depois, id_usuarios)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       RETURNING id_historico`,
       [agora(), acao, setor, detalhes, antes || '—', depois || '—', id_usuarios]
     );
     return resultado.lastID;

@@ -6,7 +6,7 @@ class SaidaRepository {
   // Cria a saída e seus itens. O estoque é ajustado pelo controller, na mesma transação.
   async criar({ descricao, id_usuarios }, itens, conexao = db) {
     const resultado = await conexao.executar(
-      'INSERT INTO saidas (descricao, data_cadastro, id_usuarios) VALUES (?, ?, ?)',
+      'INSERT INTO saidas (descricao, data_cadastro, id_usuarios) VALUES (?, ?, ?) RETURNING id_saidas',
       [descricao || '', agora(), id_usuarios]
     );
     await this.gravarItens(resultado.lastID, itens, conexao);
@@ -39,7 +39,7 @@ class SaidaRepository {
       `SELECT s.*, u.nome AS usuario_nome
        FROM saidas s
        LEFT JOIN usuarios u ON s.id_usuarios = u.id_usuarios
-       WHERE s.id_saidas = ?`,
+       WHERE s.id_saidas = ?${db.trava(conexao, 's')}`,
       [id]
     );
     if (!saida) return null;

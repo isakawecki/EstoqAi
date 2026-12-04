@@ -1,11 +1,6 @@
-const path = require('path');
-const fs = require('fs');
+// Pasta onde o multer grava a foto recebida antes da leitura.
+// Em desenvolvimento é a pasta final (UPLOAD_DIR); com o Supabase Storage é só uma pasta temporária
+// (veja src/services/armazenamento.js). A foto só sai pela rota autenticada /notas-fiscais/:id/imagem.
+const armazenamento = require('../services/armazenamento');
 
-// Pasta das fotos das notas. Fica fora de src e do Git, e a foto só sai pela rota autenticada /notas-fiscais/:id/imagem.
-const UPLOAD_DIR = process.env.UPLOAD_DIR
-  ? path.resolve(process.env.UPLOAD_DIR)
-  : path.resolve(__dirname, '../../uploads/notas');
-
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-
-module.exports = { UPLOAD_DIR };
+module.exports = { UPLOAD_DIR: armazenamento.pastaDeRecebimento };

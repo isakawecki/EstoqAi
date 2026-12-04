@@ -8,7 +8,8 @@ class NotaFiscalRepository {
     const resultado = await conexao.executar(
       `INSERT INTO notas_fiscais
          (nome, fornecedor, cnpj_fornecedor, arquivo, data_cadastro, id_usuarios)
-       VALUES (?, ?, ?, ?, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?)
+       RETURNING id_notas_fiscais`,
       [
         notaData.nome,
         notaData.fornecedor || null,
@@ -51,7 +52,7 @@ class NotaFiscalRepository {
       `SELECT nf.*, u.nome AS usuario_nome
        FROM notas_fiscais nf
        LEFT JOIN usuarios u ON nf.id_usuarios = u.id_usuarios
-       WHERE nf.id_notas_fiscais = ?`,
+       WHERE nf.id_notas_fiscais = ?${db.trava(conexao, 'nf')}`,
       [id]
     );
     if (!nota) return null;

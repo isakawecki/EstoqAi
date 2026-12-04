@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { AlertTriangle, Package, Scan, TrendingDown, TrendingUp, Upload } from "lucide-react";
 import { api } from "../../services/api";
@@ -11,6 +12,15 @@ export default function Dashboard() {
   const { usuario } = useAuth();
   const navigate = useNavigate();
   const { data, loading, error, reload } = useFetch(() => api.dashboard.resumo(), []);
+
+  // Mantém os indicadores atualizados: busca de novo a cada minuto e sempre que a aba volta a ficar visível
+  // (ex.: o usuário registrou uma saída em outra aba ou no celular).
+  useEffect(() => {
+    const atualizar = () => { if (document.visibilityState === "visible") reload(); };
+    const timer = setInterval(atualizar, 60000);
+    document.addEventListener("visibilitychange", atualizar);
+    return () => { clearInterval(timer); document.removeEventListener("visibilitychange", atualizar); };
+  }, [reload]);
   const podeClicar = usuario.perfil !== PERFIS.VISUALIZADOR; // Visualizador só consulta
 
   if (loading && !data) return <Loading />;

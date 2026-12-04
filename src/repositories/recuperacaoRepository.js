@@ -12,7 +12,7 @@ class RecuperacaoRepository {
   async registrarErro(email, conexao = db) {
     await conexao.executar(
       `INSERT INTO tentativas_recuperacao (email, tentativas) VALUES (?, 1)
-       ON CONFLICT(email) DO UPDATE SET tentativas = tentativas + 1`,
+       ON CONFLICT(email) DO UPDATE SET tentativas = tentativas_recuperacao.tentativas + 1`,
       [email]
     );
     return this.contarTentativas(email, conexao);

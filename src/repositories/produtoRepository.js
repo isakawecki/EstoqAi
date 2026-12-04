@@ -8,12 +8,14 @@ class ProdutoRepository {
     let filtro = '';
     if (status === 'ativos') filtro = 'WHERE ativo = 1';
     if (status === 'inativos') filtro = 'WHERE ativo = 0';
-    return conexao.buscarTodos(`SELECT * FROM produtos ${filtro} ORDER BY nome COLLATE NOCASE`);
+    return conexao.buscarTodos(`SELECT * FROM produtos ${filtro} ORDER BY LOWER(nome), id_produtos`);
   }
 
-  // Busca um produto específico pelo seu ID
+  // Busca um produto específico pelo seu ID.
+  // Dentro de uma transação (PostgreSQL), a linha fica travada até o fim dela: duas movimentações do mesmo
+  // produto ao mesmo tempo esperam a vez, e a conferência de estoque usa sempre a quantidade atual.
   async buscarPorId(id, conexao = db) {
-    return conexao.buscarUm('SELECT * FROM produtos WHERE id_produtos = ?', [id]);
+    return conexao.buscarUm(`SELECT * FROM produtos WHERE id_produtos = ?${db.trava(conexao)}`, [id]);
   }
 
   // Busca pelo código de barras (usada na saída de estoque)
@@ -28,7 +30,7 @@ class ProdutoRepository {
   async reservarCodigoBarras(conexao = db) {
     await conexao.executar(
       `INSERT INTO contadores (nome, valor) VALUES ('codigo_barras', 1)
-       ON CONFLICT(nome) DO UPDATE SET valor = valor + 1`
+       ON CONFLICT(nome) DO UPDATE SET valor = contadores.valor + 1`
     );
     const linha = await conexao.buscarUm("SELECT valor FROM contadores WHERE nome = 'codigo_barras'");
     return `20${String(linha.valor).padStart(8, '0')}`;
@@ -42,7 +44,8 @@ class ProdutoRepository {
     const resultado = await conexao.executar(
       `INSERT INTO produtos
          (nome, descricao, codigo_barras, categoria, unidade, quantidade, palavras_chave, limite_estoque_baixo, ativo, data_cadastro)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?)
+       RETURNING id_produtos`,
       [nome, descricao || '', codigo_barras, categoria, unidade, quantidade, palavras_chave || '', limite_estoque_baixo || 0, hoje()]
     );
     return this.buscarPorId(resultado.lastID, conexao);
