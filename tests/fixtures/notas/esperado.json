@@ -1,0 +1,404 @@
+{
+  "danfe-1.png": {
+    "tipo": "danfe",
+    "cnpj": "90.627.936/0001-30",
+    "fornecedor": "Empresa Teste LTDA",
+    "numero": 175,
+    "serie": 1,
+    "total": 230,
+    "itens": [
+      {"d":"Lâmpada dicróica","q":4,"u":"cx","v":45,"t":180},
+      {"d":"Lâmpada fluorescente","q":5,"u":"cx","v":10,"t":50}
+    ]
+  },
+  "danfe-2.png": {
+    "tipo": "danfe",
+    "cnpj": "00.000.000/0000-01",
+    "fornecedor": "EMPRESA EXEMPLO DE TRANSPORTADORAS",
+    "numero": 5,
+    "serie": 3,
+    "obs": "CNPJ de exemplo: o dígito verificador não confere, o certo é ler o que está impresso (com aviso)",
+    "itens": [
+      {"d":"PRODUTO EXEMPLO","q":30,"u":"un","v":25,"t":750}
+    ]
+  },
+  "danfe-3.jpg": {
+    "tipo": "danfe",
+    "cnpj": null,
+    "fornecedor": "EMPRESA MODELO LTDA",
+    "numero": 555,
+    "serie": 1,
+    "obs": "campo CNPJ do emitente em branco; a chave impressa é fictícia (dígito não confere)",
+    "itens": [
+      {"d":"Lampada dicroica","q":4,"u":"cx","v":45,"t":180},
+      {"d":"Lampada fluorescente","q":5,"u":"cx","v":10,"t":50}
+    ]
+  },
+  "danfe-4.png": {
+    "tipo": "danfe",
+    "cnpj": "08.187.168/0001-60",
+    "fornecedor": "TECNOSPEED & TECNOLOGIA",
+    "numero": 5548164,
+    "serie": 500,
+    "itens": [
+      {"d":"MELAO","q":1,"u":"cx","v":0.01,"t":0.01}
+    ]
+  },
+  "nfe-1.jpg": {
+    "tipo": "danfe",
+    "cnpj": "22.222.222/0001-22",
+    "fornecedor": "Magazine Viber Ltda",
+    "numero": 200017,
+    "serie": 1,
+    "obs": "modelo de DANFE com dados fictícios",
+    "itens": [
+      {"d":"Caixa plastica p/ transporte","q":10,"u":"un","v":40,"t":400}
+    ]
+  },
+  "nfce-1.jpg": {
+    "tipo": "nfce",
+    "cnpj": "03.821.728/0001-72",
+    "fornecedor": "CENTRO DE JARDINAGEM JUNKES LTDA EPP",
+    "numero": 31881,
+    "serie": 7,
+    "chave": "42240203821728000172650070000318811000319318",
+    "itens": [
+      {"d":"PIMENTA CH","q":1,"u":"un","v":13.2,"t":13.2}
+    ]
+  },
+  "nfce-2.jpg": {
+    "tipo": "nfce",
+    "cnpj": "07.739.028/0001-94",
+    "fornecedor": "IMPERIO DA SERRA COM. DE FRUTAS E LEGUMES LTDA",
+    "numero": 20067,
+    "serie": 116,
+    "total": 70.31,
+    "itens": [
+      {"d":"DRUMET FGO CONG G.KG","q":1.328,"u":"kg","v":9.98,"t":13.25},
+      {"d":"GOIABA CMP KG","q":0.96,"u":"kg","v":3.99,"t":3.83},
+      {"d":"CHOC LIQ T.T.TP 200","q":1,"u":"un","v":1.99,"t":1.99},
+      {"d":"LEITE LV ELEGE LT","q":1,"u":"un","v":3.49,"t":3.49},
+      {"d":"POKAN CMP KG","q":0.59,"u":"kg","v":2.99,"t":1.76},
+      {"d":"BATATA DOCE CMP KG","q":0.615,"u":"kg","v":1.99,"t":1.22},
+      {"d":"ABOBRINHA CMP KG","q":0.635,"u":"kg","v":3.99,"t":2.53},
+      {"d":"PIPOCA MICRO Y.T.C.100","q":2,"u":"un","v":2.99,"t":5.98},
+      {"d":"BATATA LAVADA CMP KG","q":0.845,"u":"kg","v":1.49,"t":1.25},
+      {"d":"QUIABO EMBALADO C./ 4.","q":1,"u":"un","v":5.99,"t":5.99},
+      {"d":"MUSCULO BOV RESF P.KG","q":0.652,"u":"kg","v":25.99,"t":16.94},
+      {"d":"JILO CMP KG","q":0.675,"u":"kg","v":2.99,"t":2.01},
+      {"d":"VAGEM EMB / 250G","q":1,"u":"un","v":3.99,"t":3.99},
+      {"d":"ABOBORA BRANCA C.C.KG","q":1.322,"u":"kg","v":1.99,"t":2.63},
+      {"d":"MANGA TOMY CMP KG","q":0.865,"u":"kg","v":3.99,"t":3.45}
+    ]
+  },
+  "nfce-3.jpg": {
+    "tipo": "nfce",
+    "cnpj": "92.101.146/0001-41",
+    "fornecedor": "Cruzeiro Automacao Comercial Ltda",
+    "numero": 139,
+    "serie": 2,
+    "itens": [
+      {"d":"Pao Frances","q":1,"u":"kg","v":5.99,"t":5.99}
+    ]
+  },
+  "nfce-4.jpg": {
+    "tipo": "nfce",
+    "cnpj": "00.000.000/0000-00",
+    "fornecedor": "SUA EMPRESA LTDA-ME",
+    "numero": 1,
+    "serie": 1,
+    "obs": "cupom de teste do emissor: CNPJ zerado, o certo é ler o que está impresso (com aviso)",
+    "total": 112.5,
+    "itens": [
+      {"d":"TORNEIRA PLÁSTICA ACME PLUS","q":2,"u":"pç","v":35,"t":70},
+      {"d":"MANGUEIRA BORRACHA MEGA 10M","q":1,"u":"pç","v":42.5,"t":42.5}
+    ]
+  },
+  "nfce-5.jpg": {
+    "tipo": "nfce",
+    "cnpj": null,
+    "fornecedor": null,
+    "numero": null,
+    "serie": null,
+    "obs": "cabeçalho do cupom cortado na foto",
+    "total": 10.9,
+    "itens": [
+      {"d":"GRELHA ALUM.FINA P/CX SIF.RED.","q":1,"u":"pç","v":10.9,"t":10.9}
+    ]
+  },
+  "danfe-5.png": {
+    "tipo": "danfe",
+    "cnpj": "37.653.118/0001-29",
+    "fornecedor": "HF SUZARTE COMERCIO DE PRODUTOS ALIMENTICIOS, PAPELARIA E HI",
+    "numero": 3751,
+    "serie": 1,
+    "chave": "29250937653118000129550010000037511505402880",
+    "total": 15500.77,
+    "obs": "folha 1 de 2: o valor total da nota inclui itens da folha 2",
+    "itens": [
+      {"d":"PANO DE COPA","q":15,"u":"un","v":5.49,"t":82.35},
+      {"d":"BALDE PLASTICO","q":8,"u":"un","v":18.26,"t":146.08},
+      {"d":"ALCOOL LIQUIDO","q":120,"u":"un","v":10.88,"t":1305.6},
+      {"d":"COPO DESCARTAVEL 200ML","q":14,"u":"cx","v":120,"t":1680},
+      {"d":"LIMPADOR MULTIUSO","q":50,"u":"un","v":3.83,"t":191.5},
+      {"d":"DESINFETANTE LIQUIDO FLORAL 2 LTS","q":204,"u":"un","v":8.04,"t":1640.16},
+      {"d":"PEDRA SANITARIA","q":120,"u":"un","v":2.09,"t":250.8},
+      {"d":"PAPEL TOALHA","q":60,"u":"pç","v":12.25,"t":735},
+      {"d":"RODO PARA PISO","q":20,"u":"un","v":6.72,"t":134.4},
+      {"d":"LUVA BORRACHA EM LATEX T - G CANO CURTO","q":24,"u":"par","v":4.45,"t":106.8},
+      {"d":"INSETICIDA EM AEROSSOL","q":12,"u":"un","v":9.96,"t":119.52},
+      {"d":"BRILHA ALUMINIO","q":36,"u":"un","v":3.32,"t":119.52},
+      {"d":"SACO DE LIXO 60L","q":30,"u":"un","v":21.54,"t":646.2},
+      {"d":"DETERGENTE 500ML","q":180,"u":"un","v":2.23,"t":401.4},
+      {"d":"FLANELA","q":60,"u":"un","v":2.32,"t":139.2},
+      {"d":"PANO DE CHAO BRANCO","q":120,"u":"un","v":5.84,"t":700.8},
+      {"d":"SABAO EM BARRA","q":12,"u":"pç","v":11.87,"t":142.44}
+    ]
+  },
+  "danfe-6.png": {
+    "tipo": "danfe",
+    "cnpj": "01.121.175/0001-10",
+    "fornecedor": "CICOPAL IND COM PROD ALIM HIG PESSOAL LTDA",
+    "numero": 1490669,
+    "serie": 1,
+    "chave": "52171101121175000110550010014906691000984109",
+    "total": 22126.44,
+    "itens": [
+      {"d":"BAT PALHA SULLPER TRADICIONAL 4X1KG","q":168,"u":"cx","v":55.84,"t":9381.12},
+      {"d":"BAT PALHA SULLPER TRADICIONAL 10X400G","q":168,"u":"cx","v":59.83,"t":10051.44},
+      {"d":"SALG MILHO MICOS LANCHINHO 10X5X30G","q":24,"u":"fd","v":26.92,"t":646.08},
+      {"d":"SALG MILHO MICOS QUEIJO 32X60G PRO","q":30,"u":"cx","v":30.35,"t":910.5},
+      {"d":"SALG MILHO MIKAO CEBOLA E COENTRO 10X100G","q":30,"u":"fd","v":11.54,"t":346.2},
+      {"d":"SALG TRIGO PETICITOS CALABRESA 24X50G","q":30,"u":"cx","v":14.65,"t":439.5},
+      {"d":"SALG TRIGO PETICITOS PIZZA 24X50G","q":24,"u":"cx","v":14.65,"t":351.6}
+    ]
+  },
+  "danfe-7.png": {
+    "tipo": "danfe",
+    "cnpj": "14.330.723/0001-63",
+    "fornecedor": "JULIO CESAR MANTOVAN",
+    "numero": 428,
+    "serie": 2,
+    "chave": "41200214330723000163550020000004281158282477",
+    "total": 50.56,
+    "itens": [
+      {"d":"13 5 I9100 GALAXY S2 PRETO/ LARANJA","q":1,"u":"un","v":50.56,"t":50.56}
+    ]
+  },
+  "danfe-8.png": {
+    "tipo": "danfe",
+    "cnpj": "01.492.857/0001-39",
+    "fornecedor": "PACALUZ COMERCIO E LOGISTICA LTDA",
+    "numero": 1317455,
+    "serie": 1,
+    "chave": "31240301492857000139550010013174551229210870",
+    "total": 18661.68,
+    "itens": [
+      {"d":"MENTOS STICK 1X16 FRUTAS","q":120,"u":"dp","v":24.75,"t":2970},
+      {"d":"MENTOS STICK 1X16 MINT","q":96,"u":"dp","v":24.75,"t":2376},
+      {"d":"MENTOS STICK 1X16 FRUTAS VERMELHAS","q":96,"u":"dp","v":24.75,"t":2376},
+      {"d":"MENTOS STICK 1X16 MORANGO/IOGURTE","q":48,"u":"dp","v":24.75,"t":1188},
+      {"d":"MENTOS STICK 1X16 RAINBOW","q":24,"u":"dp","v":24.75,"t":594},
+      {"d":"FRUITTELLA 1X16 MORANGO","q":120,"u":"dp","v":26.55,"t":3186},
+      {"d":"FRUITTELLA SWIRL 1X15 MOR/CR.LEITE","q":120,"u":"dp","v":24.89,"t":2986.8},
+      {"d":"MENTOS 3 CAMAD.1X15 FRESH MINT","q":24,"u":"dp","v":16.93,"t":406.32},
+      {"d":"MENTOS 3 CAMAD.1X15 PURE FRESH","q":24,"u":"dp","v":16.93,"t":406.32},
+      {"d":"MENTOS 3 CAMAD.1X15 STRONG MINT","q":24,"u":"dp","v":16.93,"t":406.32},
+      {"d":"MENTOS STICK GOMA 1X14 FRESH MINT","q":24,"u":"dp","v":24.08,"t":577.92},
+      {"d":"MENTOS STICK 1X16 FANTA","q":48,"u":"dp","v":24.75,"t":1188}
+    ]
+  },
+  "danfe-9.png": {
+    "tipo": "danfe",
+    "cnpj": "05.927.346/0001-53",
+    "fornecedor": "FJ COMERCIO E REPRESENTACAO LTDA",
+    "numero": 1136894,
+    "serie": 1,
+    "chave": "31220805927346000153550010011368941101187656",
+    "total": 910.9,
+    "itens": [
+      {"d":"PE DE MOLEQUE CROCANTE 225G","q":24,"u":"pç","v":7.18,"t":172.32},
+      {"d":"AMINDUS SALGADO SEM PELE 100G","q":36,"u":"pç","v":3.13,"t":112.68},
+      {"d":"AMINDUS SALGADO SEM PELE 400G","q":30,"u":"pç","v":9.67,"t":290.1},
+      {"d":"CROKISSIMO LEVEMENTE SALGADO 150G","q":24,"u":"pç","v":4.68,"t":112.32},
+      {"d":"TROFEU BACON 40G","q":40,"u":"pç","v":1.12,"t":44.8},
+      {"d":"TROFEU QUEIJO 40G","q":40,"u":"pç","v":1.12,"t":44.8},
+      {"d":"TROFEU CHURRASCO 40G","q":40,"u":"pç","v":1.12,"t":44.8},
+      {"d":"TROFEU PIMENTA 40G","q":40,"u":"pç","v":1.12,"t":44.8},
+      {"d":"CB COCADA ZERO 60G","q":6,"u":"dp","v":7.38,"t":44.28}
+    ]
+  },
+  "pdf-1.pdf": {
+    "tipo": "danfe",
+    "cnpj": "05.927.346/0001-53",
+    "fornecedor": "FJ COMERCIO E REPRESENTACAO LTDA",
+    "numero": 1136894,
+    "serie": 1,
+    "obs": "a mesma DANFE de danfe-9.png, enviada como PDF (é convertida em imagem)",
+    "total": 910.9,
+    "itens": [
+      {"d":"PE DE MOLEQUE CROCANTE 225G","q":24,"u":"pç","v":7.18,"t":172.32},
+      {"d":"AMINDUS SALGADO SEM PELE 100G","q":36,"u":"pç","v":3.13,"t":112.68},
+      {"d":"AMINDUS SALGADO SEM PELE 400G","q":30,"u":"pç","v":9.67,"t":290.1},
+      {"d":"CROKISSIMO LEVEMENTE SALGADO 150G","q":24,"u":"pç","v":4.68,"t":112.32},
+      {"d":"TROFEU BACON 40G","q":40,"u":"pç","v":1.12,"t":44.8},
+      {"d":"TROFEU QUEIJO 40G","q":40,"u":"pç","v":1.12,"t":44.8},
+      {"d":"TROFEU CHURRASCO 40G","q":40,"u":"pç","v":1.12,"t":44.8},
+      {"d":"TROFEU PIMENTA 40G","q":40,"u":"pç","v":1.12,"t":44.8},
+      {"d":"CB COCADA ZERO 60G","q":6,"u":"dp","v":7.38,"t":44.28}
+    ]
+  },
+  "danfe-10.png": {
+    "tipo": "danfe",
+    "cnpj": "29.035.453/0001-35",
+    "fornecedor": "MEDTEC SUPPLIES IND IMP E XP DIST COM LTDA",
+    "numero": 4510,
+    "serie": 1,
+    "chave": "35210829035453000135550010000045101100137215",
+    "obs": "folha 1 de 2: só os itens desta folha",
+    "itens": [
+      {"d":"KIT AMPLATZ 4FR - 30FR","q":3,"u":"un","v":592.8,"t":1778.4},
+      {"d":"TURP LOOP - ELETRODO DE CORTE","q":10,"u":"un","v":185,"t":1850},
+      {"d":"EVACUADOR DE ELLIK","q":4,"u":"un","v":124.8,"t":499.2},
+      {"d":"SONDA EXTRATORA DE CALCULOS LI - HELICOIDAL","q":10,"u":"un","v":302.1,"t":3021},
+      {"d":"SONDA EXTRATORA DE CALCULOS LI - ZERO TIP","q":5,"u":"un","v":498.2,"t":2491},
+      {"d":"FIO GUIA HIDROFILICO 0.035","q":30,"u":"un","v":99.64,"t":2989.2}
+    ]
+  },
+  "ecf-1.webp": {
+    "tipo": "ecf",
+    "cnpj": "63.358.000/0001-49",
+    "fornecedor": "MONTEIRO BRAGA CONSULTORIA EMPRESARIAL LTDA",
+    "numero": null,
+    "serie": null,
+    "obs": "cupom de ECF antigo (sem chave de acesso); CNPJ fictício",
+    "total": 9.28,
+    "itens": [
+      {"d":"ABRACADEIRA","q":1,"u":"un","v":9.28,"t":9.28}
+    ]
+  },
+  "ecf-2.png": {
+    "tipo": "ecf",
+    "cnpj": "73.906.473/0001-72",
+    "fornecedor": null,
+    "numero": null,
+    "serie": null,
+    "obs": "cupom de ECF; nome borrado na foto; o CNPJ do consumidor (04.442.573/0001-01) não pode ser confundido com o do emitente",
+    "total": 10.54,
+    "itens": [
+      {"d":"TACHA ARESTA 14MM","q":0.53,"u":null,"v":19.9,"t":10.54}
+    ]
+  },
+  "ecf-3.webp": {
+    "tipo": "ecf",
+    "cnpj": "14.739.179/0001-08",
+    "fornecedor": "FARMACIA SUPER POPULAR MARIANO LTDA",
+    "numero": null,
+    "serie": null,
+    "obs": "cupom de ECF com desconto por item; valor = preço antes do desconto",
+    "total": 204.38,
+    "itens": [
+      {"d":"TORSILAX 30CP","q":1,"u":"un","v":27.42,"t":27.42},
+      {"d":"NATIFA PRO UBD 28CP REV","q":1,"u":"un","v":72.34,"t":72.34},
+      {"d":"AP PRESSAO PREMIUM DIG PUL","q":1,"u":"un","v":143.84,"t":143.84}
+    ]
+  },
+  "sat-1.webp": {
+    "tipo": "sat",
+    "cnpj": "08.723.218/0001-86",
+    "fornecedor": "TANCA INFORMATICA EIRELI",
+    "numero": 1208,
+    "serie": null,
+    "chave": "35190708723218000186599000134910012080810408",
+    "total": 37.15,
+    "obs": "CF-e SAT (modelo 59): na chave, o número do extrato fica em outra posição",
+    "itens": [
+      {"d":"ETANOL COMUN","q":9.654,"u":"l","v":3.85,"t":37.15}
+    ]
+  },
+  "nfce-6.webp": {
+    "tipo": "nfce",
+    "cnpj": "23.476.033/0005-31",
+    "fornecedor": "BMB MATERIAL DE CONTRUCAO SA",
+    "numero": 129135,
+    "serie": 8,
+    "total": 1358,
+    "obs": "cupom com contas que não fecham (total do item ≠ qtd × unitário em vários itens): vale unitário ou total ÷ qtd",
+    "itens": [
+      {"d":"LA,P LED TUB T8 18W 613 LUZ BR AVANT","q":6,"u":"un","v":14.99,"t":89.94},
+      {"d":"PACK 5 SPOT LED EMB BR 5W QD LUZ BR AVANT","q":6,"u":"un","v":33.99,"t":203.4},
+      {"d":"CONJ TOM 2PT 10A 4X2 BR SLIM","q":18,"u":"un","v":14.99,"t":115.02},
+      {"d":"PACK 3 LAMP LD A60 7W E27 LUZ BR BRONZEA","q":2,"u":"un","v":39.9,"t":79.8},
+      {"d":"PACK 3 LAMP LD A60 7W E27 LUZ BR AVANT","q":1,"u":"un","v":9.9,"t":9.9},
+      {"d":"ENGATE FLEXIVEL P DUCHA 180M BOGNAR","q":1,"u":"un","v":29.99,"t":29.99},
+      {"d":"SACOLA PLASTICA CINZA 60X70","q":4,"u":"un","v":0.25,"t":1},
+      {"d":"ABRACADEIRA LAMP TUBUL T8 2PCS KITFLEX","q":6,"u":"un","v":6.49,"t":38.94},
+      {"d":"SACOLA PLASTICA CINZA 60X70","q":2,"u":"un","v":0.25,"t":0.5},
+      {"d":"PLACA 4 POSTO 4X4 C SUP BR SLIM","q":1,"u":"un","v":8.1,"t":8.1},
+      {"d":"PLACA 1 POSTO 4X4 C SUP BR SLIM","q":5,"u":"un","v":3.89,"t":19.45},
+      {"d":"PLACA 3 POSTO 4X2 C SUP BR SLIM","q":2,"u":"un","v":3.89,"t":7.78},
+      {"d":"PLACA 2 POSTOS DEP 4X2 C SUP BR SLIM","q":1,"u":"un","v":3.89,"t":3.89},
+      {"d":"PLACA 4 POSTOS 4X44 C SUP BR SLIM","q":1,"u":"un","v":6.1,"t":8.1},
+      {"d":"MODULO INT SIMP 10A BR SLIM","q":1,"u":"un","v":4.29,"t":64.35},
+      {"d":"MODULO TOM 2PT 20A BR SLIM","q":7,"u":"un","v":5.5,"t":38.5}
+    ]
+  },
+  "nfce-7.webp": {
+    "tipo": "nfce",
+    "cnpj": "48.269.762/0001-14",
+    "fornecedor": ["C.f.r.w. Lanches LTDA","Dog King - Campo Largo"],
+    "numero": 3321,
+    "serie": 1,
+    "chave": "41240248269762000114650010000033211212778386",
+    "total": 31,
+    "itens": [
+      {"d":"DOG DUPLO","q":1,"u":"un","v":17.5,"t":17.5},
+      {"d":"COCA COLA LATA","q":1,"u":"un","v":6,"t":6},
+      {"d":"TAXA DE ENTREGA","q":1,"u":"un","v":7.5,"t":7.5}
+    ]
+  },
+  "nfce-8.webp": {
+    "tipo": "nfce",
+    "cnpj": "27.887.897/0001-73",
+    "fornecedor": "JADIR SEVERINO MORANDI - ME",
+    "numero": 133,
+    "serie": 1,
+    "chave": "52181027887897000173650010000001331000001339",
+    "total": 34.8,
+    "itens": [
+      {"d":"MARMITEX GRD","q":1,"u":"un","v":15,"t":15},
+      {"d":"REFEICAO ENTREGADOR","q":1,"u":"gr","v":9.9,"t":9.9},
+      {"d":"REFEICAO FAMILIA","q":1,"u":"gr","v":9.9,"t":9.9}
+    ]
+  },
+  "nfce-9.webp": {
+    "tipo": "nfce",
+    "cnpj": "10.742.004/0001-07",
+    "fornecedor": "F. I. Rocha Silva ME",
+    "numero": 68164,
+    "serie": 1,
+    "chave": "14220910742004000107650010000681641016664016",
+    "total": 50,
+    "itens": [
+      {"d":"SUPORTE SPLIT 400X400mm (PAR) esp 1,2","q":1,"u":"un","v":50,"t":50}
+    ]
+  },
+  "nfce-10.webp": {
+    "tipo": "nfce",
+    "cnpj": "30.282.998/0001-25",
+    "fornecedor": "HAMILTON MACAU DE PAIVA E CIA LTDA M",
+    "numero": 25859,
+    "serie": 5,
+    "total": 183.72,
+    "obs": "número impresso: 000025859; chave impressa parcialmente ilegível; inclui acréscimo de 10% no total",
+    "itens": [
+      {"d":"PIZZA FAMILIA 10 FATIAS COMBINACAO","q":1,"u":"un","v":0.01,"t":0.01},
+      {"d":"PIZZA FAMILIA FRANGO COM CATUPIRY","q":0.5,"u":"un","v":86,"t":43},
+      {"d":"PIZZA FAMILIA SUPER CALABRESA","q":0.5,"u":"un","v":86,"t":43},
+      {"d":"BORDA PRESUNTO COM MOLHO FAMILIA","q":1,"u":"un","v":18,"t":18},
+      {"d":"LIMONADA SUICA JARRA","q":1,"u":"un","v":19,"t":19},
+      {"d":"AMATRICIANA","q":1,"u":"un","v":44,"t":44},
+      {"d":"MASSA FETTUCCINE","q":1,"u":"un","v":0.01,"t":0.01}
+    ]
+  }
+}

@@ -1,0 +1,1053 @@
+{
+ "data": "2026-12-02T20:05:25.715Z",
+ "resumo": {
+  "fotos": 25,
+  "cnpj": 24,
+  "fornecedor": 24,
+  "numero": 23,
+  "itensCertos": 114,
+  "itensEsperados": 115,
+  "valor": 112,
+  "unidade": 115,
+  "inventados": 0,
+  "caracteres": 113.51461676091665,
+  "segundos": 209.71600000000004
+ },
+ "fotos": {
+  "danfe-1.png": {
+   "tipo": "danfe",
+   "cnpj": false,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": null,
+   "itensEsperados": 2,
+   "itensCertos": 2,
+   "itensEncontrados": 2,
+   "itensLidos": 2,
+   "inventados": 0,
+   "quantidade": 2,
+   "unidade": 2,
+   "valor": 2,
+   "caracteres": 2,
+   "certezaNota": 100,
+   "certezas": [
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    }
+   ],
+   "segundos": 1.859,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "danfe-2.png": {
+   "tipo": "danfe",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": null,
+   "itensEsperados": 1,
+   "itensCertos": 1,
+   "itensEncontrados": 1,
+   "itensLidos": 1,
+   "inventados": 0,
+   "quantidade": 1,
+   "unidade": 1,
+   "valor": 1,
+   "caracteres": 1,
+   "certezaNota": 100,
+   "certezas": [
+    {
+     "certeza": 100,
+     "certo": true
+    }
+   ],
+   "segundos": 19.012,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "danfe-3.jpg": {
+   "tipo": "danfe",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": null,
+   "itensEsperados": 2,
+   "itensCertos": 2,
+   "itensEncontrados": 2,
+   "itensLidos": 2,
+   "inventados": 0,
+   "quantidade": 2,
+   "unidade": 2,
+   "valor": 2,
+   "caracteres": 1.8375,
+   "certezaNota": 95,
+   "certezas": [
+    {
+     "certeza": 95,
+     "certo": true
+    },
+    {
+     "certeza": 95,
+     "certo": true
+    }
+   ],
+   "segundos": 27.434,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "danfe-4.png": {
+   "tipo": "danfe",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": null,
+   "itensEsperados": 1,
+   "itensCertos": 1,
+   "itensEncontrados": 1,
+   "itensLidos": 1,
+   "inventados": 0,
+   "quantidade": 1,
+   "unidade": 1,
+   "valor": 1,
+   "caracteres": 1,
+   "certezaNota": 95,
+   "certezas": [
+    {
+     "certeza": 95,
+     "certo": true
+    }
+   ],
+   "segundos": 5.079,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "nfe-1.jpg": {
+   "tipo": "danfe",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": null,
+   "itensEsperados": 1,
+   "itensCertos": 1,
+   "itensEncontrados": 1,
+   "itensLidos": 1,
+   "inventados": 0,
+   "quantidade": 1,
+   "unidade": 1,
+   "valor": 1,
+   "caracteres": 0.9642857142857143,
+   "certezaNota": 100,
+   "certezas": [
+    {
+     "certeza": 100,
+     "certo": true
+    }
+   ],
+   "segundos": 1.633,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "nfce-1.jpg": {
+   "tipo": "nfce",
+   "cnpj": true,
+   "fornecedor": false,
+   "numero": true,
+   "serie": true,
+   "chave": true,
+   "itensEsperados": 1,
+   "itensCertos": 1,
+   "itensEncontrados": 1,
+   "itensLidos": 1,
+   "inventados": 0,
+   "quantidade": 1,
+   "unidade": 1,
+   "valor": 0,
+   "caracteres": 1,
+   "certezaNota": 79,
+   "certezas": [
+    {
+     "certeza": 79,
+     "certo": false
+    }
+   ],
+   "segundos": 20.45,
+   "modo": "local",
+   "erro": null
+  },
+  "nfce-2.jpg": {
+   "tipo": "nfce",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": null,
+   "itensEsperados": 15,
+   "itensCertos": 15,
+   "itensEncontrados": 15,
+   "itensLidos": 15,
+   "inventados": 0,
+   "quantidade": 15,
+   "unidade": 15,
+   "valor": 15,
+   "caracteres": 14.95,
+   "certezaNota": 99,
+   "certezas": [
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 98,
+     "certo": true
+    },
+    {
+     "certeza": 98,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 98,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 98,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    }
+   ],
+   "segundos": 14.774,
+   "modo": "gemini-4-hydrogen",
+   "erro": null
+  },
+  "nfce-3.jpg": {
+   "tipo": "nfce",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": null,
+   "itensEsperados": 1,
+   "itensCertos": 1,
+   "itensEncontrados": 1,
+   "itensLidos": 1,
+   "inventados": 0,
+   "quantidade": 1,
+   "unidade": 1,
+   "valor": 1,
+   "caracteres": 0.7857142857142857,
+   "certezaNota": 100,
+   "certezas": [
+    {
+     "certeza": 100,
+     "certo": false
+    }
+   ],
+   "segundos": 33.21,
+   "modo": "gemini-4-hydrogen",
+   "erro": null
+  },
+  "nfce-4.jpg": {
+   "tipo": "nfce",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": null,
+   "itensEsperados": 2,
+   "itensCertos": 2,
+   "itensEncontrados": 2,
+   "itensLidos": 2,
+   "inventados": 0,
+   "quantidade": 2,
+   "unidade": 2,
+   "valor": 2,
+   "caracteres": 2,
+   "certezaNota": 100,
+   "certezas": [
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    }
+   ],
+   "segundos": 3.466,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "nfce-5.jpg": {
+   "tipo": "nfce",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": null,
+   "itensEsperados": 1,
+   "itensCertos": 1,
+   "itensEncontrados": 1,
+   "itensLidos": 1,
+   "inventados": 0,
+   "quantidade": 1,
+   "unidade": 1,
+   "valor": 1,
+   "caracteres": 0.9666666666666667,
+   "certezaNota": 90,
+   "certezas": [
+    {
+     "certeza": 95,
+     "certo": true
+    }
+   ],
+   "segundos": 5.491,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "danfe-5.png": {
+   "tipo": "danfe",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": false,
+   "itensEsperados": 17,
+   "itensCertos": 17,
+   "itensEncontrados": 17,
+   "itensLidos": 17,
+   "inventados": 0,
+   "quantidade": 17,
+   "unidade": 17,
+   "valor": 17,
+   "caracteres": 16.94871794871795,
+   "certezaNota": 100,
+   "certezas": [
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    }
+   ],
+   "segundos": 7.38,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "danfe-6.png": {
+   "tipo": "danfe",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": false,
+   "itensEsperados": 7,
+   "itensCertos": 7,
+   "itensEncontrados": 7,
+   "itensLidos": 7,
+   "inventados": 0,
+   "quantidade": 7,
+   "unidade": 7,
+   "valor": 7,
+   "caracteres": 6.803153648347335,
+   "certezaNota": 100,
+   "certezas": [
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    }
+   ],
+   "segundos": 2.825,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "danfe-7.png": {
+   "tipo": "danfe",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": false,
+   "itensEsperados": 1,
+   "itensCertos": 1,
+   "itensEncontrados": 1,
+   "itensLidos": 1,
+   "inventados": 0,
+   "quantidade": 1,
+   "unidade": 1,
+   "valor": 1,
+   "caracteres": 0.9428571428571428,
+   "certezaNota": 100,
+   "certezas": [
+    {
+     "certeza": 100,
+     "certo": true
+    }
+   ],
+   "segundos": 2.193,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "danfe-8.png": {
+   "tipo": "danfe",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": false,
+   "serie": true,
+   "chave": false,
+   "itensEsperados": 12,
+   "itensCertos": 12,
+   "itensEncontrados": 12,
+   "itensLidos": 12,
+   "inventados": 0,
+   "quantidade": 12,
+   "unidade": 12,
+   "valor": 12,
+   "caracteres": 11.87482210626186,
+   "certezaNota": 100,
+   "certezas": [
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    }
+   ],
+   "segundos": 4.282,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "danfe-9.png": {
+   "tipo": "danfe",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": false,
+   "itensEsperados": 9,
+   "itensCertos": 9,
+   "itensEncontrados": 9,
+   "itensLidos": 9,
+   "inventados": 0,
+   "quantidade": 9,
+   "unidade": 9,
+   "valor": 9,
+   "caracteres": 9,
+   "certezaNota": 100,
+   "certezas": [
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    }
+   ],
+   "segundos": 2.55,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "danfe-10.png": {
+   "tipo": "danfe",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": false,
+   "itensEsperados": 6,
+   "itensCertos": 6,
+   "itensEncontrados": 6,
+   "itensLidos": 6,
+   "inventados": 0,
+   "quantidade": 6,
+   "unidade": 6,
+   "valor": 6,
+   "caracteres": 5.498229305395773,
+   "certezaNota": 95,
+   "certezas": [
+    {
+     "certeza": 90,
+     "certo": true
+    },
+    {
+     "certeza": 90,
+     "certo": true
+    },
+    {
+     "certeza": 90,
+     "certo": false
+    },
+    {
+     "certeza": 90,
+     "certo": true
+    },
+    {
+     "certeza": 90,
+     "certo": true
+    },
+    {
+     "certeza": 90,
+     "certo": true
+    }
+   ],
+   "segundos": 4.305,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "ecf-1.webp": {
+   "tipo": "ecf",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": null,
+   "itensEsperados": 1,
+   "itensCertos": 1,
+   "itensEncontrados": 1,
+   "itensLidos": 1,
+   "inventados": 0,
+   "quantidade": 1,
+   "unidade": 1,
+   "valor": 1,
+   "caracteres": 1,
+   "certezaNota": 95,
+   "certezas": [
+    {
+     "certeza": 95,
+     "certo": true
+    }
+   ],
+   "segundos": 1.62,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "ecf-2.png": {
+   "tipo": "ecf",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": null,
+   "itensEsperados": 1,
+   "itensCertos": 1,
+   "itensEncontrados": 1,
+   "itensLidos": 1,
+   "inventados": 0,
+   "quantidade": 1,
+   "unidade": 1,
+   "valor": 1,
+   "caracteres": 1,
+   "certezaNota": 85,
+   "certezas": [
+    {
+     "certeza": 95,
+     "certo": true
+    }
+   ],
+   "segundos": 1.602,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "ecf-3.webp": {
+   "tipo": "ecf",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": null,
+   "itensEsperados": 3,
+   "itensCertos": 3,
+   "itensEncontrados": 3,
+   "itensLidos": 3,
+   "inventados": 0,
+   "quantidade": 3,
+   "unidade": 3,
+   "valor": 1,
+   "caracteres": 3,
+   "certezaNota": 90,
+   "certezas": [
+    {
+     "certeza": 85,
+     "certo": false
+    },
+    {
+     "certeza": 85,
+     "certo": false
+    },
+    {
+     "certeza": 85,
+     "certo": true
+    }
+   ],
+   "segundos": 2.402,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "sat-1.webp": {
+   "tipo": "sat",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": false,
+   "itensEsperados": 1,
+   "itensCertos": 1,
+   "itensEncontrados": 1,
+   "itensLidos": 1,
+   "inventados": 0,
+   "quantidade": 1,
+   "unidade": 1,
+   "valor": 1,
+   "caracteres": 1,
+   "certezaNota": 95,
+   "certezas": [
+    {
+     "certeza": 95,
+     "certo": true
+    }
+   ],
+   "segundos": 1.712,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "nfce-6.webp": {
+   "tipo": "nfce",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": null,
+   "itensEsperados": 16,
+   "itensCertos": 15,
+   "itensEncontrados": 16,
+   "itensLidos": 16,
+   "inventados": 0,
+   "quantidade": 15,
+   "unidade": 16,
+   "valor": 16,
+   "caracteres": 15.94266994266994,
+   "certezaNota": 100,
+   "certezas": [
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 100,
+     "certo": false
+    },
+    {
+     "certeza": 100,
+     "certo": true
+    }
+   ],
+   "segundos": 3.87,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "nfce-7.webp": {
+   "tipo": "nfce",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": false,
+   "itensEsperados": 3,
+   "itensCertos": 3,
+   "itensEncontrados": 3,
+   "itensLidos": 3,
+   "inventados": 0,
+   "quantidade": 3,
+   "unidade": 3,
+   "valor": 3,
+   "caracteres": 3,
+   "certezaNota": 95,
+   "certezas": [
+    {
+     "certeza": 95,
+     "certo": true
+    },
+    {
+     "certeza": 95,
+     "certo": true
+    },
+    {
+     "certeza": 95,
+     "certo": true
+    }
+   ],
+   "segundos": 1.757,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "nfce-8.webp": {
+   "tipo": "nfce",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": false,
+   "itensEsperados": 3,
+   "itensCertos": 3,
+   "itensEncontrados": 3,
+   "itensLidos": 3,
+   "inventados": 0,
+   "quantidade": 3,
+   "unidade": 3,
+   "valor": 3,
+   "caracteres": 3,
+   "certezaNota": 95,
+   "certezas": [
+    {
+     "certeza": 100,
+     "certo": true
+    },
+    {
+     "certeza": 95,
+     "certo": true
+    },
+    {
+     "certeza": 95,
+     "certo": true
+    }
+   ],
+   "segundos": 2.676,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "nfce-9.webp": {
+   "tipo": "nfce",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": true,
+   "serie": true,
+   "chave": false,
+   "itensEsperados": 1,
+   "itensCertos": 1,
+   "itensEncontrados": 1,
+   "itensLidos": 1,
+   "inventados": 0,
+   "quantidade": 1,
+   "unidade": 1,
+   "valor": 1,
+   "caracteres": 1,
+   "certezaNota": 95,
+   "certezas": [
+    {
+     "certeza": 95,
+     "certo": true
+    }
+   ],
+   "segundos": 35.216,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  },
+  "nfce-10.webp": {
+   "tipo": "nfce",
+   "cnpj": true,
+   "fornecedor": true,
+   "numero": false,
+   "serie": true,
+   "chave": null,
+   "itensEsperados": 7,
+   "itensCertos": 7,
+   "itensEncontrados": 7,
+   "itensLidos": 7,
+   "inventados": 0,
+   "quantidade": 7,
+   "unidade": 7,
+   "valor": 7,
+   "caracteres": 7,
+   "certezaNota": 95,
+   "certezas": [
+    {
+     "certeza": 95,
+     "certo": true
+    },
+    {
+     "certeza": 95,
+     "certo": true
+    },
+    {
+     "certeza": 95,
+     "certo": true
+    },
+    {
+     "certeza": 95,
+     "certo": true
+    },
+    {
+     "certeza": 95,
+     "certo": true
+    },
+    {
+     "certeza": 95,
+     "certo": true
+    },
+    {
+     "certeza": 95,
+     "certo": true
+    }
+   ],
+   "segundos": 2.918,
+   "modo": "gemini-flash-lite-latest",
+   "erro": null
+  }
+ }
+}

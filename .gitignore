@@ -1,0 +1,9 @@
+node_modules/
+.env
+*.sqlite
+uploads/
+tests/ocr-resultados/texto/
+*.log
+.DS_Store
+dist/
+.vscode/
